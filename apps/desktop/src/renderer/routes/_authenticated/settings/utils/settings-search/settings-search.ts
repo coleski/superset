@@ -24,6 +24,7 @@ export const SETTING_ITEM_ID = {
 	APPEARANCE_THEME: "appearance-theme",
 	APPEARANCE_MARKDOWN: "appearance-markdown",
 	APPEARANCE_CUSTOM_THEMES: "appearance-custom-themes",
+	APPEARANCE_UI_ELEMENTS: "appearance-ui-elements",
 
 	// Ringtones (Notifications)
 	RINGTONES_NOTIFICATION: "ringtones-notification",
@@ -274,6 +275,24 @@ export const SETTINGS_ITEMS: SettingsItem[] = [
 			"upload",
 			"personalize",
 			"customize",
+		],
+	},
+	{
+		id: SETTING_ITEM_ID.APPEARANCE_UI_ELEMENTS,
+		section: "appearance",
+		title: "UI Elements",
+		description: "Show or hide UI elements",
+		keywords: [
+			"appearance",
+			"ui",
+			"elements",
+			"show",
+			"hide",
+			"toggle",
+			"visibility",
+			"workspaces",
+			"button",
+			"sidebar",
 		],
 	},
 

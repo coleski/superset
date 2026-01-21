@@ -1,3 +1,4 @@
+import { Label } from "@superset/ui/label";
 import {
 	Select,
 	SelectContent,
@@ -5,12 +6,15 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@superset/ui/select";
+import { Switch } from "@superset/ui/switch";
 import {
 	type MarkdownStyle,
 	SYSTEM_THEME_ID,
 	useMarkdownStyle,
 	useSetMarkdownStyle,
+	useSetShowWorkspacesButton,
 	useSetTheme,
+	useShowWorkspacesButton,
 	useThemeId,
 	useThemeStore,
 } from "renderer/stores";
@@ -40,12 +44,18 @@ export function AppearanceSettings({ visibleItems }: AppearanceSettingsProps) {
 		SETTING_ITEM_ID.APPEARANCE_CUSTOM_THEMES,
 		visibleItems,
 	);
+	const showUiElements = isItemVisible(
+		SETTING_ITEM_ID.APPEARANCE_UI_ELEMENTS,
+		visibleItems,
+	);
 
 	const activeThemeId = useThemeId();
 	const setTheme = useSetTheme();
 	const customThemes = useThemeStore((state) => state.customThemes);
 	const markdownStyle = useMarkdownStyle();
 	const setMarkdownStyle = useSetMarkdownStyle();
+	const showWorkspacesButton = useShowWorkspacesButton();
+	const setShowWorkspacesButton = useSetShowWorkspacesButton();
 
 	const allThemes = [...builtInThemes, ...customThemes];
 
@@ -114,6 +124,36 @@ export function AppearanceSettings({ visibleItems }: AppearanceSettingsProps) {
 							Custom theme import coming soon. You'll be able to import JSON
 							theme files to create your own themes.
 						</p>
+					</div>
+				)}
+
+				{showUiElements && (
+					<div
+						className={
+							showTheme || showMarkdown || showCustomThemes ? "pt-6 border-t" : ""
+						}
+					>
+						<h3 className="text-sm font-medium mb-2">UI Elements</h3>
+						<p className="text-sm text-muted-foreground mb-4">
+							Show or hide UI elements in the sidebar
+						</p>
+						<div className="space-y-4">
+							<div className="flex items-center justify-between">
+								<div className="space-y-0.5">
+									<Label htmlFor="show-workspaces-button">
+										Workspaces button
+									</Label>
+									<p className="text-xs text-muted-foreground">
+										Show the workspaces button in the sidebar header
+									</p>
+								</div>
+								<Switch
+									id="show-workspaces-button"
+									checked={showWorkspacesButton}
+									onCheckedChange={setShowWorkspacesButton}
+								/>
+							</div>
+						</div>
 					</div>
 				)}
 			</div>
